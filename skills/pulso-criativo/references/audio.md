@@ -41,7 +41,23 @@ Em `projeto.json` use até 400 eventos curtos em `sfx`. `at` é o início em seg
 | `impact` | 265 ms | Encaixe pesado, pontuação de corte |
 | `sparkle` | 210 ms | Um detalhe concluído |
 
-O motor não mistura arquivos externos. Para fala, gravações originais ou trilha, leve as faixas ao editor do projeto. Para revisar um corte com outra mistura, produza uma prévia correspondente ou sinalize qual faixa está ausente.
+## Efeitos do produto
+
+Confirme no aplicativo qual acontecimento dispara cada som. Use os WAVs do acervo autorizado. Confira o ataque audível, incluindo silêncio inicial. Um som com ataque em 120 ms pode começar em 1,88 s para acompanhar um toque em 2 s. Evite duplicar avisos já presentes na captura ou tocar uma notificação sem o evento correspondente.
+
+```json
+{
+  "sampleFiles": {"recebida":"mensagem.wav"},
+  "sfx": [
+    {"type":"sample","sample":"recebida","at":1.88,"gain":0.8},
+    {"type":"click","at":3.02,"gain":0.32}
+  ]
+}
+```
+
+Use WAV PCM de 16 bits, mono ou estéreo a 44,1 ou 48 kHz, até 8 MiB cada, na mesma pasta do projeto. Nomes simples e extensão `.wav`. O conjunto com imagens, fontes e código cabe em 32 MiB. Cada amostra declarada deve ter uso. O motor mistura em mono a 48 kHz e inclui os arquivos usados no editável. Confira o WAV, a prévia e o MP4. O modo `--silent` retira as referências e as amostras da cópia.
+
+O controle de voz e trilha continua na edição. Para fala, gravações originais ou trilha, leve as faixas ao editor do projeto. Para revisar um corte com outra mistura, produza uma prévia correspondente ou sinalize qual faixa está ausente.
 
 ## CapCut e outros editores
 

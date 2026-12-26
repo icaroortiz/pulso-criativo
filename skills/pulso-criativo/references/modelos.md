@@ -11,6 +11,21 @@ Abaixo do motivo, mostre a capa de Tutorial e identifique-a como exemplo fictíc
 
 Uma amostra por modelo costuma bastar. Só apresente alternativas quando solicitado ou quando a escolha mudar a mensagem. Um pedido para ver opções não implica renderizar ou salvar novas peças. Um pedido para criar já autoriza o trabalho local. Se pediram uma pausa para aprovação, respeite-a.
 
+## Preferências privadas por projeto
+
+Execute `modelos` e `recomendar` na pasta da marca. Use a indicação direta da pessoa, seguida pela série que ela aprovou. A data do arquivo serve para localizar versões. Consulte o produto atual para confirmar nomes, condições e preços. Conserve os enquadramentos aprovados até quando o assunto mudar. Compare composição, tempo até a primeira ação, gesto, efeito sonoro e desfecho. Se ao ocultar o logotipo o mesmo roteiro servir para qualquer concorrente, volte ao material que inspirou a peça.
+
+Guarde as decisões da série no arquivo local `.pulso-criativo/Modelos.md` e, se houver permissão para registrar a escolha, associe as capas em `.pulso-criativo/referencias.json`. Exemplo com uma revisão já guardada e uma arte estática de referência.
+
+```json
+{
+  "historias": {"title":"O último bilhete","cover":"bilhete.jpg","base":"bilhete@1"},
+  "editorial": {"title":"Primeira coleção","cover":"feed.webp"}
+}
+```
+
+Aceita as chaves `original`, `historias`, `nostalgia`, `tutorial` e `editorial`. O JSON tem até 16 KiB. Use título de uma linha até 160 caracteres e capa real na mesma pasta, com nome simples em JPEG, PNG ou WebP. A base opcional é local e do mesmo formato, com revisão fixa recomendada. Para editar o exemplo, use `node "$PULSO" init bilhete@1 nova-cena`. Comandos explícitos como `init historias` e `galeria` continuam usando as demonstrações de fábrica. Se houver aviso de capa ou base ausente, confira o acervo antes de sugerir substituições. Mantenha as referências privadas fora da distribuição da skill.
+
 ## Por que escolher cada um
 
 | Identificador e capa | Quando funciona | O que preservar e o que mudar |

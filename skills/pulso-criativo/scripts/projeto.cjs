@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('node:fs'), path=require('node:path'), {types,wave}=require('./efeitos.cjs');
+const fs=require('node:fs'), path=require('node:path'), {types,wave,decodeSample}=require('./efeitos.cjs');
 const maxBytes = 32*1024*1024;
 function ok(value, message) { if(!value) throw new Error(message); }
 const plain = x => !!x && typeof x==='object' && !Array.isArray(x);
@@ -32,15 +32,25 @@ function validate(p){
     ok(Array.isArray(p.chapters) && p.chapters.length && p.chapters[0]?.at===0 &&
       p.chapters.every((c,i,a)=>plain(c)&&string(c.label)&&validAt(c.at)&&frame(c.at)<frames&&
         (!i||frame(c.at)>frame(a[i-1].at))),'Ordene os capítulos em quadros distintos e comece em 0.');
-    const sounds=p.sfx??[];
-    ok(Array.isArray(sounds) && sounds.length<=400 && sounds.every(c=>plain(c)&&validAt(c.at)&&types.includes(c.type)
+    const sounds=p.sfx??[], samples=p.sampleFiles===undefined?{}:p.sampleFiles;
+    ok(plain(samples)&&Object.entries(samples).every(([name,file])=>safeName(name)&&typeof file==='string'&&/^[\w-]{1,100}\.wav$/.test(file)),
+      'sampleFiles exige chaves simples e arquivos .wav na pasta do projeto.');
+    ok(Array.isArray(sounds) && sounds.length<=400 && sounds.every(c=>plain(c)&&validAt(c.at)&&(types.includes(c.type)||c.type==='sample')
       && unit(c.gain) && c.gain>0 && p.duration-c.at>=.015),'Efeito, volume ou instante inválido.');
+    const used=new Set();
+    for(const cue of sounds){
+      if(cue.type==='sample'){
+        ok(safeName(cue.sample)&&Object.hasOwn(samples,cue.sample),'Efeito sem WAV correspondente em sampleFiles.');
+        used.add(cue.sample);
+      }else ok(cue.sample===undefined,'Use type sample para um efeito WAV.');
+    }
+    ok(used.size===Object.keys(samples).length,'Remova os arquivos de sampleFiles que não aparecem em sfx.');
     const hot=p.hotspots??[];
     ok(Array.isArray(hot)&&hot.length<=32&&hot.every(h=>plain(h)&&string(h.label)&&validAt(h.from)&&Number.isFinite(h.to)&&
       h.to>h.from&&h.to<=p.duration&&validAt(h.seek)&&[h.x,h.y,h.w,h.h].every(unit)&&h.w>0&&h.h>0&&
       h.x+h.w<=1&&h.y+h.h<=1&&Math.ceil(h.from*p.fps)/p.fps<h.to&&frame(h.seek)<frames-1)
       &&hot.every((h,i)=>!i||h.from>=hot[i-1].from),'Área clicável inválida. Ordene por início e reserve um quadro para cada ação.');
-  } else ok(p.sfx===undefined && p.hotspots===undefined,'Áudio e áreas clicáveis exigem vídeo.');
+  } else ok(p.sfx===undefined && p.sampleFiles===undefined && p.hotspots===undefined,'Áudio e áreas clicáveis exigem vídeo.');
   for(const prop of ['media','fonts'])ok(p[prop]===undefined||plain(p[prop]),prop+' precisa ser um objeto.');
 }
 function read(root,options={}){
@@ -64,7 +74,7 @@ function read(root,options={}){
     p={...p,format:'post',title:p.post.label,caption:p.post.caption};
   }
   validate(p);
-  if(options.silent&&isVideo(p))p.sfx=[];
+  if(options.silent&&isVideo(p)){p.sfx=[];delete p.sampleFiles}
   const media=Object.create(null),fonts=Object.create(null);
   for(const [name,file] of Object.entries(p.media||{})){
     ok(safeName(name)&&typeof file==='string'&&/\.(png|webp|jpg|jpeg)$/.test(file),'Use uma chave curta e mídia PNG, JPEG ou WebP.');
@@ -82,7 +92,23 @@ function read(root,options={}){
     ok(buf.toString('ascii',0,4)==='wOF2','Assinatura WOFF2 ausente.');
     fonts[name]='data:font/woff2;base64,'+buf.toString('base64');
   }
-  const audio=p.sfx?.length?wave(p.duration,p.sfx):null;
+  // Acompanham a cópia editável. Nunca inclua arquivos não declarados.
+  if(p.licenses!==undefined){
+    ok(Array.isArray(p.licenses)&&p.licenses.length<=16,'Liste no máximo 16 licenças locais.');
+    for(const name of p.licenses){
+      ok(typeof name==='string' && /^(?:[\w-]+-)?LICENSE\.txt$/.test(name),'Use LICENSE.txt ou Nome-LICENSE.txt.');
+      take(name,128*1024);
+    }
+  }
+  const samples=new Map(),decoded=new Map();
+  for(const [name,file] of Object.entries(p.sampleFiles||{})){
+    if(!decoded.has(file)){
+      try {decoded.set(file,decodeSample(take(file,8*1024*1024)))}
+      catch(error){throw new Error('Falha no efeito '+file+': '+(error.code==='ENOENT'?'arquivo não encontrado.':error.message))}
+    }
+    samples.set(name,decoded.get(file));
+  }
+  const audio=p.sfx?.length?wave(p.duration,p.sfx,samples):null;
   return {p,files,scene,media,fonts,audio,root};
 }
 module.exports={ok,isVideo,read,validate};

@@ -5,7 +5,7 @@ Rode os comandos na raiz do repositório. As verificações locais usam arquivos
 ## Leitor de marca e motor
 
 ```sh
-node --test tests/marca.test.cjs tests/motor.test.cjs tests/modelos.test.cjs
+node --test tests/*.test.cjs
 ```
 
 Use Node.js 20 ou mais recente. Os testes exercitam leitura de CSS, contrastes, fontes, separação de temas, efeitos, formato, etapas do CLI, geração de HTML e proteção de arquivos. Alguns testes criam links simbólicos em diretórios temporários. Se o sistema não permitir, confira quais foram pulados.

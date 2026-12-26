@@ -2,7 +2,7 @@
 
 **Crie a próxima peça com a identidade do seu projeto.** O Pulso Criativo recomenda uma direção no chat, mostra um exemplo visual e explica o que vai mudar para a sua marca. Use a mesma biblioteca no Codex e no Claude Code. A prévia interativa funciona sem internet.
 
-[**Baixar a skill 1.1.0**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.1.0/Pulso-Criativo-1.1.0.zip) · [**Abrir a galeria offline (ZIP)**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.1.0/Pulso-Modelos-1.1.0.zip) · [**Quatro vídeos e arquivos de edição**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.1.0/Pulso-Reels-1.1.0.zip)
+[**Baixar a skill 1.2.0**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.2.0/Pulso-Criativo-1.2.0.zip) · [**Abrir a galeria offline (ZIP)**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.1.0/Pulso-Modelos-1.1.0.zip) · [**Quatro vídeos e arquivos de edição**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.1.0/Pulso-Reels-1.1.0.zip)
 
 ## Quatro maneiras de contar a história
 
@@ -59,6 +59,10 @@ legenda e editáveis. Valide no celular. Não publique.
 Em cliente de texto, o assistente pode mostrar o caminho da capa e descrever a abertura. Se já decidiu o modelo, peça pelo nome. Para uma série, combine quantidades, como “dois no Original e um no Nostalgia”.
 
 ## Guarde um estilo da sua marca
+
+A versão 1.2.0 consulta as [referências aprovadas na pasta da marca](skills/pulso-criativo/references/modelos.md#preferências-privadas-por-projeto) antes de sugerir um exemplo da galeria. Você pode apontar um Reel antigo pelo título, usar um post como base para o primeiro quadro e trazer os [efeitos WAV do produto](skills/pulso-criativo/references/audio.md#efeitos-do-produto) para a montagem. Apenas a pasta do projeto guarda essas escolhas.
+
+Para distribuir sua criação, revise também a cópia editável. Ela inclui as mídias utilizadas e as licenças declaradas. A galeria de demonstração continua separada da biblioteca local.
 
 Anexe um vídeo autorizado ou indique um projeto editável. Peça ao agente para identificar os cortes, o gesto de câmera e os sinais visuais que deseja manter. Um pedido possível é o seguinte.
 
@@ -132,7 +136,7 @@ node skills/pulso-criativo/scripts/pulso.cjs render skills/pulso-criativo/assets
 node skills/pulso-criativo/scripts/pulso.cjs render skills/pulso-criativo/assets/editorial post-01 --post
 ```
 
-O player é um HTML autocontido. O motor desenha em Canvas 2D, aceita PNG, JPEG, WebP e fontes WOFF2 e sintetiza sete tipos de efeitos curtos. Para filmagens, locução, trilha externa e 3D volumétrico, o agente usa o fluxo de edição disponível no projeto. A skill não requer API paga e não publica em redes sociais por conta própria.
+O player é um HTML autocontido. O motor desenha em Canvas 2D, aceita PNG, JPEG, WebP e fontes WOFF2, usa efeitos WAV locais e sintetiza sete tipos de efeitos curtos. Consulte a [biblioteca privada da marca](skills/pulso-criativo/references/modelos.md) e o [guia de áudio](skills/pulso-criativo/references/audio.md). Para filmagens, locução, trilha externa e 3D volumétrico, o agente usa o fluxo de edição disponível no projeto. A skill não requer API paga e não publica em redes sociais por conta própria.
 
 ## Confira antes de compartilhar
 

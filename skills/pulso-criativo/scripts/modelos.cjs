@@ -3,7 +3,7 @@
 // A biblioteca de um cliente pertence apenas à pasta de trabalho atual.
 const fs = require('node:fs');
 const path = require('node:path');
-const {ok,validate} = require('./projeto.cjs');
+const {ok,validate,read,isVideo} = require('./projeto.cjs');
 const assets = path.resolve(__dirname, '../assets');
 const families = {
   original: ['Original', 'Um gesto mostra o resultado em cinco cenas curtas.'],
@@ -53,8 +53,61 @@ function versions() {
   for (const list of byName.values()) list.sort((a,b)=>a-b);
   return byName;
 }
+// As aprovações são dados privados da pasta atual. Nunca mudam locate(), init ou a vitrine.
+const categories = [...bundled,'editorial'];
+const family = id=>id==='editorial' ? ['Editorial','Uma composição de feed ou uma sequência de lâminas.'] : families[id];
+function references() {
+  const dir=path.resolve('.pulso-criativo');
+  const stat=fs.lstatSync(dir,{throwIfNoEntry:false});
+  if(!stat)return;
+  ok(stat.isDirectory(),'A pasta .pulso-criativo precisa ser real, sem link.');
+  const file=path.join(dir,'referencias.json');
+  const info=fs.lstatSync(file,{throwIfNoEntry:false});
+  if(!info)return;
+  ok(info.isFile() && info.size<=16384,'Use referencias.json local de até 16 KiB, sem link.');
+  let refs;
+  try{refs=JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''))}
+  catch{throw Error('JSON inválido em .pulso-criativo/referencias.json.')}
+  ok(refs && typeof refs==='object' && !Array.isArray(refs) && Object.keys(refs).every(k=>categories.includes(k)),
+    'Use um objeto em referencias.json com as categorias '+categories.join(', ')+'.');
+  return refs;
+}
+function reference(id,ref) {
+  const [name]=family(id);
+  if(!ref || typeof ref.title!=='string' || !ref.title.trim() || ref.title.length>160 || /[\p{Cc}\p{Zl}\p{Zp}]/u.test(ref.title))
+    return ['Aviso · Referência local de '+name+' ausente ou sem título válido em referencias.json.'];
+  const rows=['Referência local · '+name+' · '+ref.title.trim()];
+  if(!ref.cover)return [...rows,'Aviso · Capa ausente em referencias.json.'];
+  ok(typeof ref.cover==='string' && /^[\w-]{1,100}\.(?:jpe?g|png|webp)$/i.test(ref.cover),
+    'Use cover com nome simples de JPG, PNG ou WebP em .pulso-criativo para '+name+'.');
+  const cover=path.resolve('.pulso-criativo',ref.cover);
+  const info=fs.lstatSync(cover,{throwIfNoEntry:false});
+  if(info)ok(info.isFile(),'A capa de '+name+' deve ser um arquivo regular, sem link.');
+  if(ref.base!==undefined){
+    ok(typeof ref.base==='string' && !bundled.includes(ref.base) && !legacy.includes(ref.base),
+      'Use apenas um modelo local como base de '+name+'.');
+    split(ref.base);
+    try{
+      const folder=locate(ref.base);
+      // read valida os arquivos sem avaliar cena.js.
+      const {p}=read(folder);
+      ok(isVideo(p)===(id!=='editorial'),'Formato incompatível.');
+      rows.push('Base · '+path.basename(folder));
+    }catch{
+      rows.push('Aviso · Base local de '+name+' ausente, inválida ou de formato incompatível.');
+    }
+  }
+  rows.push(info?.size?'Exemplo visual · '+cover:'Aviso · Capa de '+name+' ausente ou vazia em .pulso-criativo.');
+  return rows;
+}
 function list() {
-  const rows = bundled.map(id=>id+' · '+families[id][1]);
+  const refs=references();
+  const rows=[];
+  if(refs){
+    for(const id of categories)if(Object.hasOwn(refs,id))rows.push(...reference(id,refs[id]));
+    rows.push('Bases de fábrica');
+  }
+  rows.push(...bundled.map(id=>id+' · '+families[id][1]));
   rows.push('Outras bases · produto e editorial');
   for (const [id,ns] of versions()) rows.push('Local · '+ns.map(n=>id+'@'+n).join(', '));
   return rows.join('\n');
@@ -99,7 +152,7 @@ function adapt(p,filename) {
 // Triagem opcional por intenção, sem rede ou acesso aos textos do projeto.
 // A preferência e a referência explícitas da pessoa têm prioridade no chat.
 function recommend(brief) {
-  ok(brief.trim(), 'Indique o objetivo do vídeo.');
+  ok(brief.trim(), 'Indique o objetivo da peça.');
   const simple = brief.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
   const excluded = new Set();
   const goal = simple
@@ -109,19 +162,37 @@ function recommend(brief) {
   const mentions = goal.matchAll(/\b(?:modelo|estilo|template|style)\s+(?:do\s+)?([a-z][a-z0-9-]*(?:@\d+)?)\b/g);
   const explicit = Array.from(mentions, m=>m[1]).find(key=>
     bundled.includes(key)||legacy.includes(key)||versions().has(key.split('@')[0]));
+  const refs=references();
+  // O título da peça é mais específico do que uma palavra temática no pedido.
+  const words=s=>' '+s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';
+  const needle=words(goal);
+  const asPost=/\b(posts?|postagens|postagem|feed|carrossel|carrosseis|carousels?)\b/.test(goal)
+    && !/\b(reels?|videos?|motion)\b/.test(goal);
+  const named=refs && categories.filter(key=>{
+    const title=refs[key]?.title;
+    if(excluded.has(key)||typeof title!=='string'||(asPost && key!=='editorial'))return false;
+    const label=words(title);
+    return label.trim().length>=6 && needle.includes(label);
+  }).sort((a,b)=>refs[b].title.length-refs[a].title.length)[0];
   let id = excluded.has('original') ? bundled.find(key=>!excluded.has(key)) : 'original';
-  if (explicit) {
-    id = explicit;
+  if (explicit || named) {
+    id = explicit || named;
   } else {
-    if (!excluded.has('tutorial') && /\b(tutorial|passo a passo|paso a paso|step[ -]by[ -]step|walkthrough|ensinar?|ensine|ensenar?|como (criar|usar|fazer|instalar|editar|configurar)|how to|onde (tocar|clicar))\b/.test(goal)) id='tutorial';
+    if (!excluded.has('editorial') && asPost) id='editorial';
+    else if (!excluded.has('tutorial') && /\b(tutorial|passo a passo|paso a paso|step[ -]by[ -]step|walkthrough|ensinar?|ensine|ensenar?|como (criar|usar|fazer|instalar|editar|configurar)|how to|onde (tocar|clicar))\b/.test(goal)) id='tutorial';
     else if (!excluded.has('nostalgia') && /\b(lembranca|lembrar|relembrar|lembre|saudade|nostalgi\w*|retro|antigamente|infancia|anos (?:\d{2,4}|noventa)|200[0-9]|recuerdos?|throwback|childhood)\b/.test(goal)) id='nostalgia';
     else if (!excluded.has('historias') && /\b(historia[s]?|virada|conversa|confusao|engracad\w+|humor|piada|mico|dialogo|chiste|story|funny|plot twist)\b/.test(goal)) id='historias';
   }
   ok(id, 'Nenhuma base adequada. Proponha uma direção inédita.');
   const root = locate(id);
-  const [name,why] = bundled.includes(id) ? families[id] : [id, 'Base escolhida no pedido.'];
-  return [explicit===id?'Modelo escolhido · '+name:'Modelo recomendado · '+name,
-    why, 'Base · '+path.basename(root),
+  const [name,why] = categories.includes(id) ? family(id) : [id, 'Base escolhida no pedido.'];
+  const head = [explicit===id||named===id?'Modelo escolhido · '+name:'Modelo recomendado · '+name, why];
+  if(refs && categories.includes(id))return [...head,...reference(id,refs[id])].join('\n');
+  if(refs && !legacy.includes(id)){
+    const match=categories.find(key=>refs[key]?.base===path.basename(root));
+    if(match)return [...head,...reference(match,refs[match])].join('\n');
+  }
+  return [...head,'Base · '+path.basename(root),
     bundled.includes(id)?'Exemplo visual · '+path.join(assets,'modelos',id+'.jpg'):'Confira os arquivos locais antes de gerar a prévia.'].join('\n');
 }
 
