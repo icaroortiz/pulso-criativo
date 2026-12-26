@@ -1,0 +1,64 @@
+{
+  "id": "original",
+  "title": "Que pontinho é aquele?",
+  "format": "reel",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 13,
+  "cover": 1.1,
+  "safe": [150, 110, 330, 80],
+  "brand": {
+    "name": "Orbilume",
+    "font": "Arial",
+    "colors": ["#100D3E", "#4F2ACE", "#FEE35B", "#FFFAEC", "#FF758A"]
+  },
+  "content": {
+    "headlines": [
+      ["É estrela", "ou planeta?"],
+      ["Abra o mapa", "do céu."],
+      ["Toque na luz", "mais forte."],
+      ["Olha quem", "apareceu!"],
+      ["O que brilha", "no teu céu?"]
+    ],
+    "sky": "Mapa do céu",
+    "hint": "Toque para descobrir",
+    "answer": "Saturno"
+  },
+  "caption": "Às vezes um pontinho no céu tem anéis. Qual foi a última vez que você parou pra olhar lá pra cima? Demonstração ilustrada de um aplicativo fictício.",
+  "chapters": [
+    {"at": 0, "label": "Espiar o céu"},
+    {"at": 2.31, "label": "Abrir o mapa"},
+    {"at": 5.16, "label": "Tocar na luz"},
+    {"at": 8.1, "label": "Conhecer o planeta"},
+    {"at": 10.64, "label": "Olhar de novo"}
+  ],
+  "hotspots": [
+    {"label": "Identificar o ponto luminoso no mapa", "x": 0.398, "y": 0.474, "w": 0.167, "h": 0.094, "from": 6.33, "to": 7.12, "seek": 7.13}
+  ],
+  "sfx": [
+    {"at": 0.04, "type": "impact", "gain": 0.4},
+    {"at": 0.25, "type": "pop", "gain": 0.46},
+    {"at": 0.73, "type": "sparkle", "gain": 0.32},
+    {"at": 1.52, "type": "swipe", "gain": 0.26},
+    {"at": 2.12, "type": "swipe", "gain": 0.55},
+    {"at": 2.51, "type": "pop", "gain": 0.34},
+    {"at": 3.1, "type": "tick", "gain": 0.29},
+    {"at": 3.34, "type": "tick", "gain": 0.25},
+    {"at": 3.58, "type": "tick", "gain": 0.22},
+    {"at": 4.16, "type": "sparkle", "gain": 0.27},
+    {"at": 5, "type": "swipe", "gain": 0.36},
+    {"at": 5.68, "type": "pop", "gain": 0.31},
+    {"at": 6.75, "type": "swipe", "gain": 0.18},
+    {"at": 7.19, "type": "click", "gain": 0.76},
+    {"at": 7.41, "type": "sparkle", "gain": 0.45},
+    {"at": 7.98, "type": "swipe", "gain": 0.48},
+    {"at": 8.4, "type": "impact", "gain": 0.42},
+    {"at": 8.87, "type": "pop", "gain": 0.45},
+    {"at": 9.59, "type": "sparkle", "gain": 0.29},
+    {"at": 10.45, "type": "swipe", "gain": 0.48},
+    {"at": 10.88, "type": "pop", "gain": 0.4},
+    {"at": 11.51, "type": "drop", "gain": 0.31},
+    {"at": 12.31, "type": "sparkle", "gain": 0.24}
+  ]
+}

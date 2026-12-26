@@ -9,6 +9,8 @@ node_modules/
 
 # Projetos e exportações criados seguindo este guia
 /minha-cena/
+/minha-rota/
+/nova-cena/
 /prova-*/
 /filme-*/
 /carrossel-*/

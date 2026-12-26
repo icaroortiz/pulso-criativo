@@ -1,0 +1,254 @@
+{
+  "id": "historias",
+  "title": "Uma bola só?",
+  "format": "reel",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 14,
+  "cover": 1.3,
+  "safe": [
+    175,
+    130,
+    335,
+    80
+  ],
+  "brand": {
+    "name": "Casquim",
+    "colors": [
+      "#31143D",
+      "#E7345F",
+      "#FFDE4A",
+      "#FFF6DC",
+      "#54D9C1"
+    ],
+    "font": "Arial"
+  },
+  "content": {
+    "friend": "Bia",
+    "request": "Só uma bola, tá?",
+    "finger": "Meu dedo",
+    "count": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "panic": "CINCO?!",
+    "fix": "Calma, dá tempo.",
+    "undo": "Desfazer",
+    "fixed": "Uma bola.",
+    "explanation": "Uma de cada sabor.",
+    "ending": [
+      "Lá vamos",
+      "nós de novo."
+    ]
+  },
+  "caption": "Pediu só uma bola. Esqueceu de especificar quantas vezes. 🍒\n\nQual sabor nunca pode ficar de fora da tua casquinha?\n\nCena ilustrada de uma sorveteria fictícia.",
+  "chapters": [
+    {
+      "at": 0,
+      "label": "O pedido"
+    },
+    {
+      "at": 2.35,
+      "label": "Contar as bolas"
+    },
+    {
+      "at": 4.13,
+      "label": "Segurar a torre"
+    },
+    {
+      "at": 6.15,
+      "label": "Desfazer"
+    },
+    {
+      "at": 9.26,
+      "label": "Ler o recado"
+    },
+    {
+      "at": 11.76,
+      "label": "Montar de novo"
+    }
+  ],
+  "hotspots": [
+    {
+      "label": "Desfazer as bolas extras",
+      "from": 7.1,
+      "to": 7.65,
+      "seek": 7.67,
+      "x": 0.208,
+      "y": 0.689,
+      "w": 0.54,
+      "h": 0.094
+    }
+  ],
+  "sfx": [
+    {
+      "at": 0.08,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 0.35,
+      "type": "sparkle",
+      "gain": 0.3
+    },
+    {
+      "at": 0.96,
+      "type": "drop",
+      "gain": 0.38
+    },
+    {
+      "at": 2.15,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 2.52,
+      "type": "tick",
+      "gain": 0.5
+    },
+    {
+      "at": 2.95,
+      "type": "click",
+      "gain": 0.5
+    },
+    {
+      "at": 3,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 3.26,
+      "type": "click",
+      "gain": 0.5
+    },
+    {
+      "at": 3.31,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 3.57,
+      "type": "click",
+      "gain": 0.5
+    },
+    {
+      "at": 3.62,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 3.88,
+      "type": "click",
+      "gain": 0.5
+    },
+    {
+      "at": 3.93,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 4.13,
+      "type": "impact",
+      "gain": 0.7
+    },
+    {
+      "at": 4.38,
+      "type": "swipe",
+      "gain": 0.32
+    },
+    {
+      "at": 5.35,
+      "type": "drop",
+      "gain": 0.35
+    },
+    {
+      "at": 6.03,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 6.48,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 7.67,
+      "type": "click",
+      "gain": 0.5
+    },
+    {
+      "at": 7.77,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 7.89,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 8.01,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 8.13,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 8.38,
+      "type": "sparkle",
+      "gain": 0.5
+    },
+    {
+      "at": 9.23,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 9.51,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 10.42,
+      "type": "tick",
+      "gain": 0.22
+    },
+    {
+      "at": 11.68,
+      "type": "impact",
+      "gain": 0.5
+    },
+    {
+      "at": 11.81,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 12.04,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 12.27,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 12.5,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 12.85,
+      "type": "sparkle",
+      "gain": 0.5
+    }
+  ]
+}

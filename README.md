@@ -1,12 +1,30 @@
 ![Pulso Criativo, skill para Codex. Motion, Reels, posts e carrosséis.](docs/capa.jpg)
 
-**Crie a próxima peça com a identidade do seu projeto.** O Pulso orienta o agente a estudar a marca, escolher uma ideia visual, compor as cenas e conferir os arquivos finais. Inclui um motor local, exemplos editáveis e uma prévia que dá para tocar, pausar e explorar quadro a quadro.
+**Crie a próxima peça com a identidade do seu projeto.** O Pulso Criativo recomenda uma direção no chat, mostra um exemplo visual e explica o que vai mudar para a sua marca. Use a mesma biblioteca no Codex e no Claude Code. A prévia interativa funciona sem internet.
 
-[**Baixar a skill**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.0.0/Pulso-Criativo-1.0.0.zip) · [**Baixar galeria e editáveis**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.0.0/Pulso-Demos-1.0.0.zip) · [**Baixar o Reel em MP4**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.0.0/Velo.mp4)
+[**Baixar a skill 1.1.0**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.1.0/Pulso-Criativo-1.1.0.zip) · [**Abrir a galeria offline (ZIP)**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.1.0/Pulso-Modelos-1.1.0.zip) · [**Quatro vídeos e arquivos de edição**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.1.0/Pulso-Reels-1.1.0.zip)
+
+## Quatro maneiras de contar a história
+
+<p align="center">
+  <a href="skills/pulso-criativo/assets/modelos/original"><img src="skills/pulso-criativo/assets/modelos/original.jpg" width="23%" alt="Original. Um planeta com anéis sobre um mapa do céu."></a>
+  <a href="skills/pulso-criativo/assets/modelos/historias"><img src="skills/pulso-criativo/assets/modelos/historias.jpg" width="23%" alt="Histórias. Um sorvete vira uma torre."></a>
+  <a href="skills/pulso-criativo/assets/modelos/nostalgia"><img src="skills/pulso-criativo/assets/modelos/nostalgia.jpg" width="23%" alt="Nostalgia. Um disquete e um arquivo salvo muitas vezes."></a>
+  <a href="skills/pulso-criativo/assets/modelos/tutorial"><img src="skills/pulso-criativo/assets/modelos/tutorial.jpg" width="23%" alt="Tutorial. Uma foto no celular vira cartão postal."></a>
+</p>
+
+| Modelo | Duração do exemplo | Quando usar |
+|---|---|---|
+| **Original** | 13 s | Um gesto revela o benefício. O público toca no mapa e descobre o planeta. |
+| **Histórias** | 14 s | Um mal-entendido faz a cena virar. Quantas bolas de sorvete eram mesmo? |
+| **Nostalgia** | 16 s | Um hábito de outra época ganha uma resposta atual. Quem nunca salvou o arquivo final de novo? |
+| **Tutorial** | 20 s | A câmera segue os toques para transformar uma foto em cartão postal. |
+
+Extraia a galeria e abra `Pulso-Modelos/index.html`. Toque na capa e escolha **Interagir** para experimentar. **Usar modelo** prepara um pedido para o assistente escolhido. **Nova referência** ajuda a trazer outro estilo. Os vídeos são lineares, com efeitos sonoros originais. Todos os exemplos são fictícios.
 
 ## Comece no seu projeto
 
-Cole este pedido no Codex uma vez.
+No Codex, cole este pedido uma vez.
 
 ```text
 Use $skill-installer para instalar a skill pulso-criativo de
@@ -14,7 +32,21 @@ https://github.com/icaroortiz/pulso-criativo/tree/main/skills/pulso-criativo
 no meu perfil. Preserve uma instalação existente.
 ```
 
-Abra uma conversa na pasta da marca e faça um pedido como este.
+Para instalação manual, extraia o ZIP da skill e copie a pasta `pulso-criativo` inteira para **um** destino do assistente escolhido. Se já usa a versão anterior, preserve uma cópia fora da pasta de skills antes de substituir. Evite duplicar instalações com o mesmo nome. No Windows, `~` representa a pasta do usuário.
+
+| Assistente | No perfil | Só no projeto | Como chamar |
+|---|---|---|---|
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `.agents/skills/` | `$pulso-criativo` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `.claude/skills/` | `/pulso-criativo` |
+
+Abra uma conversa na pasta da marca. Se necessário, reinicie o assistente. Para comparar antes de produzir, experimente no Claude Code.
+
+```text
+/pulso-criativo Quero mostrar como alguém escolhe o primeiro produto.
+Qual modelo você recomenda? Mostre um exemplo e o motivo. Só a sugestão.
+```
+
+Para ir da escolha à entrega, experimente este pedido no Codex.
 
 ```text
 Use $pulso-criativo para criar um Reel de 15 segundos sobre o recurso
@@ -24,9 +56,36 @@ Quero prévia interativa, MP4 só com efeitos, vídeo sem áudio, capa,
 legenda e editáveis. Valide no celular. Não publique.
 ```
 
-Para instalar manualmente, revise e copie só [a pasta da skill](skills/pulso-criativo) para `~/.agents/skills/pulso-criativo` no seu perfil ou `.agents/skills/pulso-criativo` em um projeto. No Windows, a pasta de perfil começa em `%USERPROFILE%`. Se o nome ainda não aparecer, reinicie o Codex. [Guia de instalação do Codex](https://developers.openai.com/codex/skills/).
+Em cliente de texto, o assistente pode mostrar o caminho da capa e descrever a abertura. Se já decidiu o modelo, peça pelo nome. Para uma série, combine quantidades, como “dois no Original e um no Nostalgia”.
 
-## Três marcas fictícias, três direções
+## Guarde um estilo da sua marca
+
+Anexe um vídeo autorizado ou indique um projeto editável. Peça ao agente para identificar os cortes, o gesto de câmera e os sinais visuais que deseja manter. Um pedido possível é o seguinte.
+
+```text
+Use a abertura dessa referência, mas troque o cenário e o gesto pelo
+ritual da nossa loja. Faça uma prova sem música. Depois que eu aprovar,
+guarde o modelo como vitrine neste projeto, mantendo os anteriores.
+```
+
+O agente adapta a direção, inclusive o objeto, a narrativa e a interação. O parâmetro `--marca` aplica nome, cores e fonte aos modelos da biblioteca. A [ficha de modelos](skills/pulso-criativo/references/modelos.md) explica o perfil de marca e como usar fontes de outros editores. Um MP4 permite estudar o movimento. Para recuperar as camadas originais é necessário o projeto editável.
+
+Para testar o catálogo, use Node.js 20 ou posterior na raiz de uma cópia do repositório.
+
+```sh
+PULSO="skills/pulso-criativo/scripts/pulso.cjs"
+node "$PULSO" modelos
+node "$PULSO" recomendar "uma lembrança de infância"
+node "$PULSO" galeria prova-galeria
+node "$PULSO" init nostalgia minha-cena --marca examples/margem/marca.json
+node "$PULSO" preview minha-cena prova-margem
+```
+
+O exemplo acima aplica um perfil fictício para testar a paleta e a fonte. Após adaptar e conferir a cena, `guardar vitrine minha-cena` registra `vitrine@1` em `.pulso-criativo/modelos/` no diretório atual. Use `init vitrine@1 nova-cena` para reabrir a primeira versão e `guardar vitrine@2 nova-cena` para conservar uma variação. A galeria distribuível inclui só os quatro exemplos públicos. A pasta de modelos locais é independente da instalação. Mantenha os arquivos de clientes fora de pastas compartilhadas.
+
+## Outras direções de arte
+
+[Demonstrações de Velo, Coarê e Folhário](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.0.0/Pulso-Demos-1.0.0.zip) · [Reel Velo em MP4](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.0.0/Velo.mp4)
 
 <p align="center">
   <a href="skills/pulso-criativo/assets/produto"><img src="docs/velo.gif" width="25%" alt="Velo. Ciclista cruza a cidade, um toque traça a rota e o mapa ocupa a tela."></a>
@@ -58,9 +117,9 @@ Na raiz de uma cópia do repositório, com Node.js 20 ou mais recente, os comand
 
 ```sh
 node skills/pulso-criativo/scripts/marca.cjs examples/folhario/tema.css
-node skills/pulso-criativo/scripts/pulso.cjs init produto minha-cena
-node skills/pulso-criativo/scripts/pulso.cjs check minha-cena
-node skills/pulso-criativo/scripts/pulso.cjs preview minha-cena prova-01
+node skills/pulso-criativo/scripts/pulso.cjs init produto minha-rota
+node skills/pulso-criativo/scripts/pulso.cjs check minha-rota
+node skills/pulso-criativo/scripts/pulso.cjs preview minha-rota prova-01
 ```
 
 A direção de arte é trabalho do agente. O comando `init` copia uma amostra. Em projetos novos, o agente compõe o desenho em `cena.js` e deixa conteúdo, recursos e tempos em `projeto.json`. O motor transforma essa composição em arquivos. Use sempre uma pasta de saída nova.
@@ -68,7 +127,7 @@ A direção de arte é trabalho do agente. O comando `init` copia uma amostra. E
 Para gerar os originais instale Playwright e Chromium em uma pasta de ferramentas confiável. Vídeos exigem ainda FFmpeg e FFprobe no PATH. Consulte o [contrato completo, limites e configuração](skills/pulso-criativo/references/motor.md).
 
 ```sh
-node skills/pulso-criativo/scripts/pulso.cjs render minha-cena filme-01
+node skills/pulso-criativo/scripts/pulso.cjs render minha-rota filme-01
 node skills/pulso-criativo/scripts/pulso.cjs render skills/pulso-criativo/assets/editorial carrossel-01
 node skills/pulso-criativo/scripts/pulso.cjs render skills/pulso-criativo/assets/editorial post-01 --post
 ```

@@ -1,0 +1,329 @@
+{
+  "id": "tutorial",
+  "title": "Uma foto vira postal",
+  "format": "reel",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 20,
+  "cover": 1.21,
+  "safe": [
+    175,
+    130,
+    335,
+    80
+  ],
+  "brand": {
+    "name": "Norteio",
+    "colors": [
+      "#101B4A",
+      "#153DBC",
+      "#FF9A4C",
+      "#FFF9E9",
+      "#8FDDE6"
+    ],
+    "font": "Arial"
+  },
+  "content": {
+    "intro": [
+      "Leve o mar",
+      "no bolso."
+    ],
+    "steps": [
+      "Abra o álbum.",
+      "Escolha uma foto.",
+      "Toque em Postal.",
+      "Inclua o local.",
+      "Escreva o recado.",
+      "Confira a frente.",
+      "Toque em Salvar.",
+      "Pronto pra enviar."
+    ],
+    "finish": [
+      "Pra quem",
+      "tu mandaria?"
+    ],
+    "album": "Viagens",
+    "albumTitle": "Meu álbum",
+    "open": "Abrir álbum",
+    "photoLabel": "Ilha do Farol",
+    "styles": [
+      "Foto",
+      "Postal"
+    ],
+    "place": "Mostrar local",
+    "placeTitle": "Meu postal",
+    "note": "Até o mar sentiu tua falta.",
+    "preview": "Prévia",
+    "submit": "Salvar",
+    "done": "Postal salvo",
+    "postmark": "CORREIO"
+  },
+  "caption": "Uma foto, uma lembrança e um recado pra quem ficou com saudade. Pra quem tu mandaria esse postal?\n\nAplicativo e imagens ilustrativos. A demonstração usa dados fictícios.",
+  "chapters": [
+    {
+      "at": 0,
+      "label": "Um postal"
+    },
+    {
+      "at": 2,
+      "label": "Abrir álbum"
+    },
+    {
+      "at": 4,
+      "label": "Escolher foto"
+    },
+    {
+      "at": 6,
+      "label": "Mudar formato"
+    },
+    {
+      "at": 8,
+      "label": "Ativar local"
+    },
+    {
+      "at": 10,
+      "label": "Escrever"
+    },
+    {
+      "at": 12,
+      "label": "Conferir"
+    },
+    {
+      "at": 14,
+      "label": "Salvar"
+    },
+    {
+      "at": 15,
+      "label": "Ver resultado"
+    },
+    {
+      "at": 17.5,
+      "label": "Enviar"
+    }
+  ],
+  "hotspots": [
+    {
+      "label": "Escolher Postal",
+      "from": 7.07,
+      "to": 7.48,
+      "seek": 7.5,
+      "x": 0.51,
+      "y": 0.58,
+      "w": 0.282,
+      "h": 0.078
+    },
+    {
+      "label": "Salvar o postal",
+      "from": 14.16,
+      "to": 14.58,
+      "seek": 14.6,
+      "x": 0.19,
+      "y": 0.642,
+      "w": 0.576,
+      "h": 0.089
+    }
+  ],
+  "sfx": [
+    {
+      "at": 0.05,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 0.22,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 0.59,
+      "type": "tick",
+      "gain": 0.5
+    },
+    {
+      "at": 1.23,
+      "type": "sparkle",
+      "gain": 0.5
+    },
+    {
+      "at": 1.91,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 2.24,
+      "type": "drop",
+      "gain": 0.5
+    },
+    {
+      "at": 3.6,
+      "type": "click",
+      "gain": 0.5
+    },
+    {
+      "at": 3.96,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 4.41,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 5.56,
+      "type": "click",
+      "gain": 0.5
+    },
+    {
+      "at": 5.65,
+      "type": "tick",
+      "gain": 0.5
+    },
+    {
+      "at": 6,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 6.32,
+      "type": "drop",
+      "gain": 0.5
+    },
+    {
+      "at": 7.5,
+      "type": "click",
+      "gain": 0.5
+    },
+    {
+      "at": 7.61,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 7.98,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 8.39,
+      "type": "tick",
+      "gain": 0.5
+    },
+    {
+      "at": 9.33,
+      "type": "click",
+      "gain": 0.5
+    },
+    {
+      "at": 9.42,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 10,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 10.25,
+      "type": "tick",
+      "gain": 0.25
+    },
+    {
+      "at": 10.42,
+      "type": "tick",
+      "gain": 0.29
+    },
+    {
+      "at": 10.6,
+      "type": "tick",
+      "gain": 0.23
+    },
+    {
+      "at": 10.74,
+      "type": "tick",
+      "gain": 0.24
+    },
+    {
+      "at": 10.85,
+      "type": "tick",
+      "gain": 0.29
+    },
+    {
+      "at": 11,
+      "type": "tick",
+      "gain": 0.26
+    },
+    {
+      "at": 11.15,
+      "type": "tick",
+      "gain": 0.26
+    },
+    {
+      "at": 11.27,
+      "type": "tick",
+      "gain": 0.2
+    },
+    {
+      "at": 11.42,
+      "type": "tick",
+      "gain": 0.24
+    },
+    {
+      "at": 11.82,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 12.2,
+      "type": "drop",
+      "gain": 0.5
+    },
+    {
+      "at": 13.82,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 14.6,
+      "type": "click",
+      "gain": 0.5
+    },
+    {
+      "at": 14.7,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 15.1,
+      "type": "sparkle",
+      "gain": 0.5
+    },
+    {
+      "at": 16.69,
+      "type": "swipe",
+      "gain": 0.5
+    },
+    {
+      "at": 17.45,
+      "type": "impact",
+      "gain": 0.32
+    },
+    {
+      "at": 17.62,
+      "type": "pop",
+      "gain": 0.5
+    },
+    {
+      "at": 17.81,
+      "type": "tick",
+      "gain": 0.5
+    },
+    {
+      "at": 18.11,
+      "type": "sparkle",
+      "gain": 0.5
+    }
+  ]
+}

@@ -18,6 +18,8 @@ Execute o render nessa pasta, apontando aos caminhos absolutos da skill e do pro
 
 ## Comandos
 
+Para `modelos`, `recomendar`, `galeria`, `init` com identidade do projeto e `guardar`, veja a [biblioteca de modelos](modelos.md). As saídas usam o mesmo contrato de cena abaixo.
+
 Em uma pasta de trabalho nova, defina PULSO com o caminho do script instalado. Os exemplos usam shell POSIX e a pasta padrão do Codex. Escolha destinos novos, fora da pasta da cena. `init` copia um exemplo para estudar ou adaptar. Também pode criar diretamente os dois arquivos do contrato.
 
 ```sh

@@ -4,10 +4,15 @@ const fs=require('node:fs'), path=require('node:path'), crypto=require('node:cry
 const {spawn,spawnSync}=require('node:child_process');
 const {pathToFileURL}=require('node:url');
 const {ok,isVideo,read}=require('./projeto.cjs');
+const library=require('./modelos.cjs');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const help=[
   'Pulso Criativo · Node 20+',
-  'node pulso.cjs init produto|editorial PROJETO',
+  'node pulso.cjs modelos',
+  'node pulso.cjs recomendar "objetivo do vídeo"',
+  'node pulso.cjs galeria SAIDA',
+  'node pulso.cjs init MODELO PROJETO [--marca perfil.json]',
+  'node pulso.cjs guardar NOME[@VERSAO] PROJETO',
   'node pulso.cjs check PROJETO [--post] [--silent]',
   'node pulso.cjs preview PROJETO SAIDA [--post] [--silent]',
   'node pulso.cjs render PROJETO SAIDA [--post] [--silent]',
@@ -133,20 +138,11 @@ async function render(job,dir){
     return {...stats,browser:browser.version(),sampled:indices,rewind:true};
   }finally{await browser.close()}
 }
-async function main(argv){
-  if(!argv.length||argv.includes('--help'))return console.log(help);
-  const options={silent:argv.includes('--silent'),post:argv.includes('--post')};
-  const args=argv.filter(x=>!['--silent','--post'].includes(x));
-  const [command,source,dest]=args;
-  ok(['render','init','check','preview'].includes(command)&&args.length===(command==='check'?2:3),help);
-  const init=command==='init';
-  if(init)ok(['produto','editorial'].includes(source)&&!options.silent&&!options.post,help);
-  const job=read(init?path.join(__dirname,'../assets',source):source,options),{p,audio}=job;
-  if(command==='check')return console.log('Estrutura válida · '+p.id+' · '+p.format+' · sem executar cena.js');
+async function createOutside(rootDir,dest,build){
   const final=path.resolve(dest);
   ok(!fs.existsSync(final),'O destino já existe. Escolha outra versão.');
   function outside(){
-    const root=fs.realpathSync(job.root);
+    const root=fs.realpathSync(rootDir);
     let cursor=final;
     while(!fs.existsSync(cursor)){
       const up=path.dirname(cursor);
@@ -163,22 +159,60 @@ async function main(argv){
   outside();
   const dir=fs.mkdtempSync(path.join(parent,'.pulso-'));
   try{
-    if(init)writeSource(dir,job);
-    else{
-      const edit=path.join(dir,'editavel');fs.mkdirSync(edit);
-      writeSource(edit,job);
-      save(dir,'index.html',pageSource(job));
-      save(dir,'legenda.txt',p.caption.trim()+'\n');
-      if(audio)save(dir,'efeitos.wav',audio);
-      const details=command==='render'?await render(job,dir):{};
-      const files={};
-      for(const file of fs.readdirSync(dir).sort())if(fs.statSync(path.join(dir,file)).isFile())files[file]=sha(fs.readFileSync(path.join(dir,file)));
-      save(dir,'relatorio.json',JSON.stringify({id:p.id,format:p.format,width:p.width,height:p.height,
-        mode:command,effects:p.sfx?.length??0,...details,sha256:files},null,2)+'\n');
-    }
+    await build(dir);
     ok(!fs.existsSync(final),'O destino foi ocupado durante a execução.');
     fs.renameSync(dir,final);console.log('Concluído · '+dest);
   }finally{if(fs.existsSync(dir))fs.rmSync(dir,{recursive:true,force:true})}
+}
+async function exportProject(job,dir,command) {
+  const {p,audio}=job;
+  const edit=path.join(dir,'editavel');fs.mkdirSync(edit);
+  writeSource(edit,job);
+  save(dir,'index.html',pageSource(job));
+  save(dir,'legenda.txt',p.caption.trim()+'\n');
+  if(audio)save(dir,'efeitos.wav',audio);
+  const details=command==='render'?await render(job,dir):{};
+  const files={};
+  for(const file of fs.readdirSync(dir).sort())if(fs.statSync(path.join(dir,file)).isFile())files[file]=sha(fs.readFileSync(path.join(dir,file)));
+  save(dir,'relatorio.json',JSON.stringify({id:p.id,format:p.format,width:p.width,height:p.height,
+    mode:command,effects:p.sfx?.length??0,...details,sha256:files},null,2)+'\n');
+}
+function gallery(dir) {
+  // A vitrine distribuível contém exclusivamente os exemplos de fábrica.
+  save(dir,'index.html',fs.readFileSync(path.join(library.assets,'galeria.html')));
+  for (const id of library.bundled) {
+    const sub=path.join(dir,id),file=id+'.jpg';
+    fs.mkdirSync(sub);
+    save(dir,file,fs.readFileSync(path.join(library.assets,'modelos',file)));
+    const job=read(library.locate(id));
+    save(sub,'index.html',pageSource(job));
+    const edit=path.join(sub,'editavel');fs.mkdirSync(edit);
+    writeSource(edit,job);
+  }
+}
+async function main(argv){
+  if(!argv.length||argv.includes('--help'))return console.log(help);
+  const [verb,key,folder,flag,profile]=argv;
+  if(verb==='modelos' && argv.length===1)return console.log(library.list());
+  if(verb==='recomendar' && argv.length===2)return console.log(library.recommend(key));
+  if(verb==='galeria' && argv.length===2)return createOutside(library.assets,key,gallery);
+  if(verb==='guardar' && argv.length===3){
+    const job=read(folder);
+    return createOutside(job.root,library.destination(key,job.root),dir=>writeSource(dir,job));
+  }
+  if(verb==='init'){
+    ok(argv.length===3 || (argv.length===5 && flag==='--marca'),help);
+    const job=read(library.locate(key));
+    if(profile!==undefined)library.adapt(job.p,profile);
+    return createOutside(job.root,folder,dir=>writeSource(dir,job));
+  }
+  const options={silent:argv.includes('--silent'),post:argv.includes('--post')};
+  const args=argv.filter(x=>!['--silent','--post'].includes(x));
+  const [command,source,dest]=args;
+  ok(['render','check','preview'].includes(command)&&args.length===(command==='check'?2:3),help);
+  const job=read(source,options);
+  if(command==='check')return console.log('Estrutura válida · '+job.p.id+' · '+job.p.format+' · sem executar cena.js');
+  return createOutside(job.root,dest,dir=>exportProject(job,dir,command));
 }
 if(require.main===module)main(process.argv.slice(2)).catch(e=>{console.error('Pulso · '+e.message);process.exitCode=1});
 module.exports={pageSource,main};

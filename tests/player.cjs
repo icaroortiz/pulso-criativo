@@ -11,7 +11,9 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const base = path.resolve(__dirname, '../skills/pulso-criativo');
+const { bundled } = require(path.join(base,'scripts/modelos.cjs'));
 const cases = [
+  ...bundled.map(id=>({asset:'modelos/'+id, flags:[], sound:true})),
   { asset: 'produto', flags: [], sound: true },
   { asset: 'produto', flags: ['--silent'] },
   { asset: 'editorial', flags: [] },
@@ -137,11 +139,12 @@ async function reel(page, p, sound, touch) {
   const hot = page.locator('#hot');
   await click(hot);
   assert.equal(await hot.getAttribute('aria-pressed'), 'true');
-  assert.ok(p.hotspots.length >= 2);
+  assert.ok(p.hotspots.length >= (p.id === 'velo' ? 2 : 1));
   for (const [index, h] of p.hotspots.entries()) {
     const from = Math.ceil(h.from * p.fps);
     if (index > 0) await page.waitForFunction(frame =>
-      +document.querySelector('#seek').value === frame && document.querySelector('#play').textContent === 'Reproduzir', from);
+      +document.querySelector('#seek').value === frame && document.querySelector('#play').textContent === 'Reproduzir', from,
+      {timeout: 3000 + (h.from-p.hotspots[index-1].seek)*1000});
     assert.equal(await position(page), from);
     const hit = page.getByRole('button', { name: h.label, exact: true });
     await hit.scrollIntoViewIfNeeded();
@@ -233,7 +236,7 @@ for (const { width, height, touch } of devices) {
       const total = await page.evaluate(async () => (await window.pronto).total);
       assert.equal(total, p.format === 'post' ? 1 : p.slides?.length || p.fps * p.duration);
       await layout(page, p);
-      if (item.asset === 'produto') await reel(page, p, item.sound, touch);
+      if (p.format === 'reel') await reel(page, p, item.sound, touch);
       else await slides(page, p, touch);
       assert.equal(await page.locator('#error').textContent(), '');
       assert.deepEqual(errors, []);

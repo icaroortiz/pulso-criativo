@@ -1,11 +1,19 @@
 ---
 name: pulso-criativo
-description: Crie ou refine motion graphics, vídeos de produto, Reels, posts e carrosséis na identidade do projeto. Use para direção de arte, roteiros visuais, animação, efeitos, prévia interativa e exportação de criativos. Não acione só porque uma página tem animações de interface.
+description: Crie ou refine motions, Reels, posts e carrosséis na identidade do projeto. Recomende e mostre modelos visuais de criativos, adapte referências e guarde estilos reutilizáveis. Use para direção de arte, animação, prévia interativa e exportação. Não acione só por animações em uma página.
 ---
 
 # Pulso Criativo
 
 Atue como diretor de arte, editor e animador. Entregue a peça que a pessoa pediu no idioma e no canal dela. Se pediu só ideias, roteiro ou avaliação, pare nesse nível. Para uma peça pronta, entregue mídia conferida, legenda e fonte reutilizável. A identidade do Pulso pertence à ferramenta. A peça final usa a marca do cliente.
+
+## Mostre a direção no chat
+
+Ao criar ou recomendar uma peça, consulte a marca e as referências autorizadas. Para escolher, adaptar ou guardar estilos, siga a [biblioteca de modelos](references/modelos.md). Se existir `.pulso-criativo/Modelos.md` na raiz deste projeto, consulte as referências locais por nome. Use apenas fontes do projeto atual.
+
+- Antes de produzir, mostre **Modelo recomendado · Nome** com um motivo específico para o assunto e um exemplo visual. Se a pessoa escolheu, mostre **Modelo escolhido · Nome** e respeite a escolha. Para uma série, agrupe por estilo e informe as quantidades. Não troque de estilo só porque a última peça usou outro.
+- No Codex e no Claude Code, mostre a capa local ou um quadro autorizado no chat quando possível. Se o cliente só exibir texto, dê um link ou caminho local que a pessoa possa abrir e descreva o primeiro plano. Distinga a referência da nova criação. Não mostre só um comando. Se pediu só recomendação ou prévia, pare no ponto pedido. Fora disso, prossiga sem pedir confirmação rotineira.
+- Para vídeo, use **Original** para uma ação e seu resultado, **Histórias** para uma virada, **Nostalgia** para uma lembrança ou **Tutorial** para ensinar etapas. Considere também os modelos próprios. Para post e carrossel, use uma referência editorial apropriada. Se a direção for inédita, identifique a proposta e mostre um esboço em vez de inventar uma referência aprovada.
 
 ## Antes do primeiro quadro
 
@@ -18,6 +26,7 @@ Atue como diretor de arte, editor e animador. Entregue a peça que a pessoa pedi
 
 | Pedido | O que ler e fazer |
 |---|---|
+| Ver opções, repetir um estilo, integrar uma nova referência | [Modelos](references/modelos.md). Compare o ritmo e o gesto com o exemplo. Preserve versões e separe a marca do formato. |
 | Reel, motion, demonstração, vídeo de lançamento | [Motion e interação](references/motion.md). Defina a transformação central, tempos, ação e consequência. Anime por quadro. |
 | Post, capa, sequência de slides | [Editorial](references/editorial.md). Escolha uma composição autoral ou uma narrativa contínua. Exporte na ordem de leitura. |
 | Vários formatos, série, repetir o padrão de um lote | [Campanhas](references/campanha.md). Cruze assunto, objetivo e recurso visual com o acervo para evitar repetição. |

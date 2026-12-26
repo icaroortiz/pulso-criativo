@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Modelos de Reels · Pulso Criativo</title>
+<style>
+:root{color-scheme:dark;--ink:#151415;--paper:#fff8e7;--signal:#ff572e;--muted:#c0beba;--line:#ffffff2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.4 "Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{width:min(91%,1200px);margin:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+header,.brand,.lead,button,.row,.commands,footer{display:flex;align-items:center;gap:12px}
+header,.lead,.row,footer{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:25px;letter-spacing:-.06em;font-weight:750}
+.brand svg{width:43px;height:43px}
+.lead{margin:clamp(28px,4vh,55px) 0 26px;align-items:flex-end}
+h1,h2,p{margin:0}
+h1{font-size:clamp(44px,5.6vw,80px);letter-spacing:-.068em;line-height:1}
+h1 span{color:var(--signal)}
+.lead p{max-width:33ch;margin-bottom:4px}
+p,footer{color:var(--muted)}
+button{justify-content:center;background:transparent;color:inherit;border:1px solid var(--line);border-radius:24px;min-height:44px;padding:0 18px;font:600 15px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;cursor:pointer}
+button:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.accent{background:var(--signal);color:var(--ink);border-color:transparent}
+.glyph{display:block;width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+:focus-visible{outline:3px solid #8fdaff;outline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(15px,1.5vw,24px)}
+article{display:flex;flex-direction:column;min-width:0}
+a{position:relative;display:block;flex:none;border-radius:16px;overflow:hidden;background:#2b292a;color:inherit;aspect-ratio:9/16}
+img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .32s ease}
+a:hover img{transform:scale(1.035)}
+.play{display:grid;place-items:center;position:absolute;left:5.5%;bottom:3.1%;width:clamp(35px,3vw,46px);aspect-ratio:1;background:var(--paper);color:var(--ink);border-radius:50%;box-shadow:0 2px 12px #0003}
+.play svg{width:46%;height:46%;fill:currentColor}
+.row{margin:15px 0 3px}
+h2{font-size:clamp(23px,2.12vw,32px);letter-spacing:-.052em;line-height:1.13}
+time,code{font-family:ui-monospace,monospace}
+time{font-size:13px;color:#d2cfc6;white-space:nowrap}
+article p{margin-bottom:16px;letter-spacing:-.01em}
+article button{justify-content:space-between;margin-top:auto}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:15px;margin-top:28px;font-size:14px}
+footer button{border:0;padding:0;color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+footer button:hover{color:var(--signal);background:transparent}
+dialog{width:min(92%,520px);max-height:91svh;overflow:auto;overscroll-behavior:contain;border:1px solid #fff2;border-radius:24px;background:#201f20;color:var(--paper);padding:22px}
+dialog::backdrop{background:#020102bd}
+dialog .row{margin:0 0 8px}
+#close{padding:0;width:44px;flex:none}
+#choice{font-size:29px}
+select,textarea{color:inherit;background:var(--ink);border:1px solid var(--line);font:inherit}
+select{border-radius:9px;height:44px;padding:0 13px;margin-left:12px}
+label{display:block;margin-top:18px}
+textarea{width:100%;margin:12px 0 6px;padding:13px;border-radius:12px;resize:vertical;min-height:136px;display:block}
+#copy{width:100%;margin:12px 0 0}
+summary{cursor:pointer;padding:15px 0 8px;font-size:15px}
+.commands{margin-top:9px;background:#111;border-radius:10px;padding:8px 8px 8px 12px}
+code{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;flex:1;user-select:all}
+#status{color:#ebfbc6;font-size:15px}
+#status:not(:empty){margin-top:10px}
+dialog [hidden]{display:none}
+@media(min-width:861px){a{width:100%}img{object-fit:contain}}
+@media(min-width:861px) and (max-height:950px){main{max-width:1100px}header{padding:15px 0}.lead{margin:22px 0}h1{font-size:min(6vw,72px)}footer{margin-top:20px;padding-top:10px}}
+@media(max-width:860px){main{max-width:645px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.lead{flex-direction:column;align-items:start;gap:10px;margin-bottom:18px}.lead p{max-width:none}.lead p br{display:none}}
+@media(max-width:540px){
+  header{padding:14px 0}.brand{font-size:19px;gap:7px}.brand svg{width:34px;height:34px}
+  .grid{gap:23px 14px}.lead{margin-top:22px}h1{font-size:clamp(35px,10.2vw,51px)}
+  .row{margin-top:11px;gap:5px}h2{font-size:21px}time{font-size:12px}
+  p{font-size:15px}article p{font-size:14px;margin-bottom:11px}a{border-radius:12px}
+  button{font-size:14px;gap:5px;padding:0 12px}header button{font-size:13px;padding:0 10px}
+  dialog{padding:16px}#choice{font-size:24px}footer{gap:2px}
+}
+@media(max-width:365px){.brand{font-size:17px}.brand svg{width:28px;height:28px}header{gap:4px}header button{padding:0 8px}
+  h2{font-size:19px}button{font-size:13px;padding:0 10px}.commands{flex-wrap:wrap}}
+@media(max-width:319px){.grid{grid-template-columns:1fr}header{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){img{transition:none}a:hover img{transform:none}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="triangle" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</svg>
+<main>
+<header>
+  <div class="brand"><svg viewBox="0 0 400 400" aria-hidden="true">
+    <rect width="400" height="400" rx="92" fill="#F44A21"/>
+    <g transform="translate(40 0) skewX(-11)">
+      <path fill="#161516" d="M56 68H218a96 96 0 0 1 0 192h-68v72H56z"/>
+      <path fill="#fff8e7" d="M156 103 264 164 156 225Z"/>
+      <path fill="#F44A21" d="M49 117h35v20H49zM49 154h56v20H49zM49 191h35v20H49z"/>
+    </g>
+  </svg>Pulso Criativo</div>
+  <button class="accent" id="new" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nova referência</button>
+</header>
+<div class="lead">
+  <h1>Modelos de Reels<span>.</span></h1>
+  <p>Toque na capa para ver a prévia. <br>Use o modelo com a sua marca.</p>
+</div>
+<section class="grid" aria-label="Prévia e pedido por modelo">
+  <article id="original">
+    <a href="original/index.html" aria-label="Ver prévia de Original"><img src="original.jpg" alt=""><span class="play"><svg aria-hidden="true"><use href="#triangle"/></svg></span></a>
+    <div class="row"><h2>Original</h2><time datetime="PT13S">13 s</time></div>
+    <p>Uma ação em cinco cenas, do primeiro gesto ao resultado.</p>
+    <button aria-label="Usar modelo Original" aria-haspopup="dialog">Usar modelo<svg class="glyph" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </article>
+  <article id="historias">
+    <a href="historias/index.html" aria-label="Ver prévia de Histórias"><img src="historias.jpg" alt=""><span class="play"><svg aria-hidden="true"><use href="#triangle"/></svg></span></a>
+    <div class="row"><h2>Histórias</h2><time datetime="PT14S">14 s</time></div>
+    <p>Uma conversa, um mal-entendido e uma virada de humor.</p>
+    <button aria-label="Usar modelo Histórias" aria-haspopup="dialog">Usar modelo<svg class="glyph" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </article>
+  <article id="nostalgia">
+    <a href="nostalgia/index.html" aria-label="Ver prévia de Nostalgia"><img src="nostalgia.jpg" alt=""><span class="play"><svg aria-hidden="true"><use href="#triangle"/></svg></span></a>
+    <div class="row"><h2>Nostalgia</h2><time datetime="PT16S">16 s</time></div>
+    <p>Avisos retrô e uma piada que cresce a cada repetição.</p>
+    <button aria-label="Usar modelo Nostalgia" aria-haspopup="dialog">Usar modelo<svg class="glyph" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </article>
+  <article id="tutorial">
+    <a href="tutorial/index.html" aria-label="Ver prévia de Tutorial"><img src="tutorial.jpg" alt=""><span class="play"><svg aria-hidden="true"><use href="#triangle"/></svg></span></a>
+    <div class="row"><h2>Tutorial</h2><time datetime="PT20S">20 s</time></div>
+    <p>Passo a passo no celular com cada toque em destaque.</p>
+    <button aria-label="Usar modelo Tutorial" aria-haspopup="dialog">Usar modelo<svg class="glyph" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </article>
+</section>
+<footer><span>Prévia interativa · Marcas fictícias · Só efeitos sonoros</span><button id="suggest" aria-haspopup="dialog">Ajude-me a escolher</button></footer>
+</main>
+<dialog aria-labelledby="choice" aria-describedby="tip">
+  <div class="row"><h2 id="choice"></h2><button id="close" aria-label="Fechar"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+  <p id="tip"></p>
+  <label>Assistente<select id="agent"><option value="$pulso-criativo">Codex</option><option value="/pulso-criativo">Claude Code</option></select></label>
+  <textarea id="request" aria-label="Pedido editável" rows="7" spellcheck="false"></textarea>
+  <button id="copy" class="accent">Copiar pedido</button>
+  <details><summary>Usar pelo terminal</summary>
+    <p>Defina PULSO com o caminho de scripts/pulso.cjs da skill. Abra o terminal na pasta do projeto.</p>
+    <div class="commands"><code id="command"></code><button id="cli">Copiar</button></div>
+  </details>
+  <p id="status" role="status"></p>
+</dialog>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id),modal=document.querySelector('dialog');
+const request=byId('request'),agent=byId('agent'),statusLine=byId('status'),command=byId('command');
+const briefs={
+  original:'Mostre em cinco cenas um objeto, um problema, um gesto, o resultado e uma pergunta final.',
+  historias:'Crie uma conversa fictícia com uma virada de humor. Faça um objeto ligar os acontecimentos.',
+  nostalgia:'Traga à tona uma lembrança do público com avisos retrô. Varie a cada repetição e revele a resposta.',
+  tutorial:'Mostre o fluxo em telas do projeto com dados fictícios, aproximando a câmera a cada toque.'
+};
+function offer(title,tip,body,cmd){
+  byId('choice').textContent=title;
+  byId('tip').textContent=tip;
+  request.value=agent.value+' '+body+' Só efeitos, sem música nem voz. Mostre a prévia sem publicar.';
+  statusLine.textContent='';
+  command.textContent=cmd||'';
+  const details=modal.querySelector('details');
+  details.open=false;
+  details.hidden=!cmd;
+  modal.showModal();
+}
+document.querySelectorAll('article').forEach(article=>{
+  const id=article.id,name=article.querySelector('h2').textContent;
+  article.querySelector('button').onclick=()=>offer('Modelo '+name,
+    'Ajuste o pedido e cole na conversa do seu projeto.',
+    'Crie um Reel no modelo '+name+' sobre um recurso marcante deste projeto. '+briefs[id]+' Adapte as cores, letras, cenas e linguagem à marca. Preserve o ritmo do exemplo.',
+    'node "$PULSO" init '+id+' cena-'+id);
+});
+byId('new').onclick=()=>offer('Nova referência',
+  'Cole o pedido no chat do projeto e anexe uma referência que você possa usar.',
+  'Estude o ritmo, os enquadramentos e as transições da referência. Desenhe uma amostra original com a identidade deste projeto. Depois da minha aprovação, guarde-a como modelo privado aqui, preservando os anteriores.');
+byId('suggest').onclick=()=>offer('Escolher um modelo',
+  'Inclua o assunto do vídeo e cole o pedido no chat do projeto.',
+  'Recomende um modelo de Reel com base no objetivo do projeto e nas peças já aprovadas. Explique a escolha, adapte as cenas à minha marca e crie uma amostra.',
+  'node "$PULSO" modelos');
+byId('close').onclick=()=>modal.close();
+agent.onchange=()=>{
+  request.value=agent.value+' '+request.value.replace(/^[$/]pulso-criativo\s*/,'');
+  statusLine.textContent='';
+};
+request.oninput=()=>{statusLine.textContent=''};
+async function copy(el){
+  const text=el===request?request.value:el.textContent;
+  try{
+    await navigator.clipboard.writeText(text);
+    statusLine.textContent=el===request?'Pedido copiado.':'Comando copiado.';
+  }catch{
+    if(el===request){request.focus();request.select()}
+    else{const range=document.createRange();range.selectNodeContents(el);
+      const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range)}
+    statusLine.textContent='Texto selecionado. Use a opção Copiar do dispositivo.';
+  }
+}
+byId('copy').onclick=()=>copy(request);
+byId('cli').onclick=()=>copy(command);
+</script>
+</body>
+</html>
