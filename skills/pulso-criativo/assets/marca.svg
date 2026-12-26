@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="name">
+<title id="name">Pulso Criativo</title>
+<rect width="400" height="400" rx="92" fill="#F44A21"/>
+<g transform="translate(40 0) skewX(-11)">
+<path fill="#161516" d="M56 68H218a96 96 0 0 1 0 192h-68v72H56z"/>
+<path fill="#fff8e7" d="M156 103 264 164 156 225Z"/>
+<path fill="#F44A21" d="M49 117h35v20H49zM49 154h56v20H49zM49 191h35v20H49z"/>
+</g>
+</svg>

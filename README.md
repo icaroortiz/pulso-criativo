@@ -1,0 +1,88 @@
+![Pulso Criativo, skill para Codex. Motion, Reels, posts e carrosséis.](docs/capa.jpg)
+
+**Crie a próxima peça com a identidade do seu projeto.** O Pulso orienta o agente a estudar a marca, escolher uma ideia visual, compor as cenas e conferir os arquivos finais. Inclui um motor local, exemplos editáveis e uma prévia que dá para tocar, pausar e explorar quadro a quadro.
+
+[**Baixar a skill**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.0.0/Pulso-Criativo-1.0.0.zip) · [**Baixar galeria e editáveis**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.0.0/Pulso-Demos-1.0.0.zip) · [**Baixar o Reel em MP4**](https://github.com/icaroortiz/pulso-criativo/releases/download/v1.0.0/Velo.mp4)
+
+## Comece no seu projeto
+
+Cole este pedido no Codex uma vez.
+
+```text
+Use $skill-installer para instalar a skill pulso-criativo de
+https://github.com/icaroortiz/pulso-criativo/tree/main/skills/pulso-criativo
+no meu perfil. Preserve uma instalação existente.
+```
+
+Abra uma conversa na pasta da marca e faça um pedido como este.
+
+```text
+Use $pulso-criativo para criar um Reel de 15 segundos sobre o recurso
+mais fácil de demonstrar deste produto. Analise a marca e as peças
+aprovadas. Mostre a ação com dados fictícios e um close no resultado.
+Quero prévia interativa, MP4 só com efeitos, vídeo sem áudio, capa,
+legenda e editáveis. Valide no celular. Não publique.
+```
+
+Para instalar manualmente, revise e copie só [a pasta da skill](skills/pulso-criativo) para `~/.agents/skills/pulso-criativo` no seu perfil ou `.agents/skills/pulso-criativo` em um projeto. No Windows, a pasta de perfil começa em `%USERPROFILE%`. Se o nome ainda não aparecer, reinicie o Codex. [Guia de instalação do Codex](https://developers.openai.com/codex/skills/).
+
+## Três marcas fictícias, três direções
+
+<p align="center">
+  <a href="skills/pulso-criativo/assets/produto"><img src="docs/velo.gif" width="25%" alt="Velo. Ciclista cruza a cidade, um toque traça a rota e o mapa ocupa a tela."></a>
+  <a href="skills/pulso-criativo/assets/editorial"><img src="docs/coare.jpg" width="35.6%" alt="Coarê. Uma xícara corre com uma flor sob o título Sem pressa, por favor."></a>
+  <a href="examples/folhario"><img src="docs/folhario.jpg" width="35.6%" alt="Folhário. Uma costela-de-adão ilustrada convida para a feira de mudas."></a>
+</p>
+
+**[Velo](skills/pulso-criativo/assets/produto)** passa de uma bicicleta em movimento para um mapa ilustrado em 12 segundos. Descompacte as demos, abra `Pulso-Demos/index.html` e escolha **Velo → Interagir**. Escolha o parque e toque em **Pedalar**. O filme espera por você nas duas ações. O MP4 mostra o percurso linear.
+
+**[Coarê](skills/pulso-criativo/assets/editorial)** usa ilustração, textura de impressão e lettering com clima de cafeteria. O post tem uma piada visual. O carrossel ensina uma receita em cinco passos. Abra `Coare-Carrossel/index.html` e deslize as páginas.
+
+![Cinco lâminas da Coarê, do filtro ao ajuste da moagem.](docs/carrossel.jpg)
+
+**[Folhário](examples/folhario)** nasceu de um pequeno [tema em CSS](examples/folhario/tema.css) e um convite para uma feira. O leitor recupera indícios de cor, função e tipografia. O agente decide como transformar essas escolhas em desenho, voz e composição.
+
+## O que pedir
+
+| Entrega | Pedido para usar depois de `$pulso-criativo` |
+|---|---|
+| [Motion](skills/pulso-criativo/references/motion.md) | Anime o gesto mais característico da marca. Comece já em movimento e faça o último plano voltar ao primeiro. |
+| [Carrossel](skills/pulso-criativo/references/editorial.md) | Transforme esta dúvida de cliente em cinco lâminas. Mostre uma ação por vez. Entregue os PNGs numerados, uma legenda e textos alternativos. |
+| [Post](skills/pulso-criativo/references/marca.md) | Crie um cartaz 4:5 para este evento. Use as artes aprovadas como referência, confira a data e teste o título em miniatura. |
+| [Lote](skills/pulso-criativo/references/campanha.md) | Compare o acervo autorizado e produza três Reels, dois posts e um carrossel. Evite repetir a abertura. Organize variantes e registre o que foi revisado. |
+| [Edição](skills/pulso-criativo/references/audio.md) | Preserve a sequência aprovada. Reserve os trechos da minha fala e entregue vídeo limpo, efeitos em WAV e roteiro por tempo para edição no CapCut. |
+
+## Experimente o motor
+
+Na raiz de uma cópia do repositório, com Node.js 20 ou mais recente, os comandos a seguir funcionam sem instalar pacotes. Abra `prova-01/index.html` depois da última etapa.
+
+```sh
+node skills/pulso-criativo/scripts/marca.cjs examples/folhario/tema.css
+node skills/pulso-criativo/scripts/pulso.cjs init produto minha-cena
+node skills/pulso-criativo/scripts/pulso.cjs check minha-cena
+node skills/pulso-criativo/scripts/pulso.cjs preview minha-cena prova-01
+```
+
+A direção de arte é trabalho do agente. O comando `init` copia uma amostra. Em projetos novos, o agente compõe o desenho em `cena.js` e deixa conteúdo, recursos e tempos em `projeto.json`. O motor transforma essa composição em arquivos. Use sempre uma pasta de saída nova.
+
+Para gerar os originais instale Playwright e Chromium em uma pasta de ferramentas confiável. Vídeos exigem ainda FFmpeg e FFprobe no PATH. Consulte o [contrato completo, limites e configuração](skills/pulso-criativo/references/motor.md).
+
+```sh
+node skills/pulso-criativo/scripts/pulso.cjs render minha-cena filme-01
+node skills/pulso-criativo/scripts/pulso.cjs render skills/pulso-criativo/assets/editorial carrossel-01
+node skills/pulso-criativo/scripts/pulso.cjs render skills/pulso-criativo/assets/editorial post-01 --post
+```
+
+O player é um HTML autocontido. O motor desenha em Canvas 2D, aceita PNG, JPEG, WebP e fontes WOFF2 e sintetiza sete tipos de efeitos curtos. Para filmagens, locução, trilha externa e 3D volumétrico, o agente usa o fluxo de edição disponível no projeto. A skill não requer API paga e não publica em redes sociais por conta própria.
+
+## Confira antes de compartilhar
+
+**Revise qualquer `cena.js` de terceiros antes de abrir a prévia ou renderizar.** A cena executa JavaScript no navegador. O HTML incorpora textos, imagens e fontes, inclusive recursos fora do quadro. Use apenas ativos autorizados e remova dados privados antes da entrega. O comando `check` verifica a estrutura do projeto e não avalia a confiança do código.
+
+A [revisão visual](skills/pulso-criativo/references/qualidade.md) complementa os [testes reproduzíveis](tests/README.md). As demos incluem fontes editáveis e relatórios de renderização. O repositório não inclui fontes tipográficas comerciais nem material de clientes.
+
+## Referências e licença
+
+Dois projetos inspiraram decisões de produção. O [HyperFrames](https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/SKILL.md) inspirou a revisão visual de momentos específicos antes da entrega. A [documentação de interação do Remotion](https://github.com/remotion-dev/skills/blob/main/skills/remotion-best-practices/remotion-interactivity/REFERENCE.md) inspirou a organização dos movimentos em parâmetros editáveis por quadro. O motor do Pulso tem implementação própria e funciona sem esses pacotes.
+
+[Licença MIT](LICENSE) para o código, a documentação e os exemplos originais deste repositório. Os materiais de cada projeto mantêm suas próprias condições de uso.

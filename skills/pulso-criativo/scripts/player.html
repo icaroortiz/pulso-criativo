@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; media-src data:; font-src data:; script-src __HASH__; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Prévia local</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#111114;color:#faf9f5;font:16px/1.32 Arial,sans-serif}body{margin:0}main{max-width:1240px;padding:30px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,34%);gap:42px;align-items:center;min-height:100svh}
+h1{font-size:clamp(28px,3vw,48px);letter-spacing:-.05em;line-height:1.03;margin:.35em 0 .55em;text-wrap:balance}h2{font-size:14px;margin:22px 0 8px}small{font-size:13px;color:#bcbcc5}strong{font-weight:700}
+section{min-width:0;overflow-wrap:anywhere}figure{display:grid;place-items:center;margin:0;min-width:0}#stage{position:relative;width:min(100%,calc(86svh * var(--ratio)));isolation:isolate}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y;box-shadow:0 16px 40px #0003}#limits{position:absolute;pointer-events:none;border:2px dashed white;box-shadow:0 0 0 1px #0007,0 0 0 200vmax #1115;clip-path:inset(-100vmax)}
+#stage{overflow:hidden;border-radius:12px}button,input{font:inherit;cursor:pointer}button{border:1px solid #ffffff29;border-radius:14px;min-height:46px;min-width:46px;background:#242429;color:#fff;font-size:15px;padding:9px 14px;font-weight:600}
+button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #80cfff;outline-offset:2px}button:hover:enabled{border-color:#fff}button[aria-pressed=true],#play{background:#f5f4eb;color:#101013}
+.row{display:flex;align-items:center;gap:8px;margin:12px 0}.end{margin-left:auto}#play{min-width:112px}
+#seek{width:100%;margin:0;height:36px;accent-color:#f4f2e8}#pos{font:14px ui-monospace,monospace;white-space:nowrap}
+#chapters{display:flex;gap:6px;overflow:auto;padding:4px;position:relative}#chapters button{flex:none}
+.hit{position:absolute;min-width:0;min-height:0;background:#fff1;border:2px dashed white;box-shadow:0 0 0 2px #0b1221cc,inset 0 0 0 1px #0b1221bb;border-radius:16px;padding:0}
+.hit::before{content:"";position:absolute;inset:-7px}
+#brand{font-size:17px;letter-spacing:-.035em}#sub{color:#aaaab6}
+#caption{font-size:15px;white-space:pre-line;line-height:1.48;margin:0;color:#d9d9df;max-height:26svh;overflow:auto}#copy{margin:14px 0}#error{color:#ffb087}
+@media(max-width:760px){main{display:flex;flex-direction:column;gap:13px;padding:12px 16px 30px;align-items:stretch}#stage{width:min(100%,calc(59svh * var(--ratio)))}h1{font-size:23px;margin:6px 0 9px}#chapters{margin-inline:-4px}#caption{max-height:none}.row{margin:5px 0}button{font-size:14px;padding:8px 11px}#brand{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main>
+<figure><div id="stage"><canvas id="art" aria-label="Prévia da peça"></canvas><div id="limits" hidden></div></div></figure>
+<section>
+<div class="row"><strong id="brand"></strong><small class="end" id="sub"></small></div><h1 id="title"></h1>
+<div id="error" role="alert"></div>
+<div id="controls" hidden>
+<div class="row">
+<button id="prev" aria-label="Anterior">←</button>
+<button id="play" hidden>Reproduzir</button>
+<button id="next" aria-label="Próximo">→</button>
+<output id="pos" class="end" aria-live="off"></output>
+</div>
+<input type="range" id="seek" min="0" step="1" aria-label="Posição">
+<nav aria-label="Ir para" id="chapters"></nav>
+</div>
+<div class="row"><button id="guide" aria-pressed="false">Margens</button><button id="hot" aria-pressed="false" hidden>Interagir</button><small class="end" id="sound"></small></div>
+<small id="tip"></small>
+<h2>Legenda</h2><p id="caption" tabindex="0"></p>
+<button id="copy">Copiar legenda</button>
+</section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>__SCENE__</script>
+<script>__PLAYER__</script>
+</html>

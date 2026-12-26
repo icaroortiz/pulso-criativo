@@ -1,0 +1,1 @@
+:root{--papel:#f1efda;--tinta:#112c1d;--musgo:#468352;--semente:#ee733c;--titulo:Georgia, serif;--corpo:Arial, sans-serif}h1{font-family:var(--titulo)}body{font-family:var(--corpo);background:var(--papel);color:var(--tinta)}

@@ -1,0 +1,221 @@
+{
+  "id": "velo",
+  "title": "Velo · A cidade é tua",
+  "format": "reel",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 12,
+  "cover": 1.45,
+  "brand": {
+    "name": "Velo",
+    "colors": [
+      "#141423",
+      "#193CF2",
+      "#D6FF32",
+      "#FFFAED",
+      "#FF6938"
+    ]
+  },
+  "chapters": [
+    {
+      "at": 0,
+      "label": "A cidade é tua"
+    },
+    {
+      "at": 2.3,
+      "label": "Escolher destino"
+    },
+    {
+      "at": 4.4,
+      "label": "Traçar a rota"
+    },
+    {
+      "at": 6.85,
+      "label": "Navegar"
+    },
+    {
+      "at": 9.7,
+      "label": "Assinatura"
+    }
+  ],
+  "sfx": [
+    {
+      "at": 0.05,
+      "type": "impact",
+      "gain": 0.56
+    },
+    {
+      "at": 0.28,
+      "type": "pop",
+      "gain": 0.48
+    },
+    {
+      "at": 0.58,
+      "type": "swipe",
+      "gain": 0.56
+    },
+    {
+      "at": 1.28,
+      "type": "tick",
+      "gain": 0.23
+    },
+    {
+      "at": 1.54,
+      "type": "tick",
+      "gain": 0.22
+    },
+    {
+      "at": 1.87,
+      "type": "swipe",
+      "gain": 0.7
+    },
+    {
+      "at": 2.37,
+      "type": "impact",
+      "gain": 0.36
+    },
+    {
+      "at": 2.66,
+      "type": "pop",
+      "gain": 0.46
+    },
+    {
+      "at": 3.22,
+      "type": "drop",
+      "gain": 0.45
+    },
+    {
+      "at": 4.08,
+      "type": "click",
+      "gain": 0.84
+    },
+    {
+      "at": 4.36,
+      "type": "swipe",
+      "gain": 0.34
+    },
+    {
+      "at": 4.63,
+      "type": "tick",
+      "gain": 0.24
+    },
+    {
+      "at": 5.05,
+      "type": "tick",
+      "gain": 0.28
+    },
+    {
+      "at": 5.52,
+      "type": "tick",
+      "gain": 0.33
+    },
+    {
+      "at": 5.83,
+      "type": "sparkle",
+      "gain": 0.38
+    },
+    {
+      "at": 6.82,
+      "type": "click",
+      "gain": 0.78
+    },
+    {
+      "at": 7.02,
+      "type": "swipe",
+      "gain": 0.68
+    },
+    {
+      "at": 7.44,
+      "type": "pop",
+      "gain": 0.54
+    },
+    {
+      "at": 8.36,
+      "type": "tick",
+      "gain": 0.36
+    },
+    {
+      "at": 9.22,
+      "type": "sparkle",
+      "gain": 0.4
+    },
+    {
+      "at": 9.5,
+      "type": "swipe",
+      "gain": 0.65
+    },
+    {
+      "at": 9.96,
+      "type": "impact",
+      "gain": 0.61
+    },
+    {
+      "at": 10.34,
+      "type": "pop",
+      "gain": 0.41
+    },
+    {
+      "at": 10.76,
+      "type": "swipe",
+      "gain": 0.54
+    },
+    {
+      "at": 11.6,
+      "type": "tick",
+      "gain": 0.27
+    }
+  ],
+  "caption": "Se a cidade é tua, qual caminho tu quer descobrir de bike? 🚲\n\nDemonstração de motion para a marca fictícia Velo. Mapa e percurso ilustrativos.",
+  "content": {
+    "hook": [
+      "A cidade",
+      "é tua."
+    ],
+    "choose": [
+      "Escolhe o",
+      "destino."
+    ],
+    "trace": [
+      "A rota",
+      "aparece."
+    ],
+    "destination": "Parque do Sol",
+    "origin": "Você",
+    "district": "Centro",
+    "distance": "4,2 km",
+    "estimate": "21 min",
+    "start": "Pedalar",
+    "prompt": "Pra onde vamos?",
+    "ride": "Bora pedalar.",
+    "final": "Qual é o teu próximo rolê?"
+  },
+  "safe": [
+    218,
+    145,
+    398,
+    80
+  ],
+  "hotspots": [
+    {
+      "label": "Escolher o parque",
+      "from": 3.35,
+      "to": 4.09,
+      "seek": 4.1,
+      "x": 0.454,
+      "y": 0.433,
+      "w": 0.15,
+      "h": 0.085
+    },
+    {
+      "label": "Começar a pedalar",
+      "from": 6.49,
+      "to": 6.81,
+      "seek": 6.82,
+      "x": 0.223,
+      "y": 0.702,
+      "w": 0.596,
+      "h": 0.108
+    }
+  ]
+}

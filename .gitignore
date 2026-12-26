@@ -1,0 +1,19 @@
+# Ambiente local
+.DS_Store
+Thumbs.db
+.env
+.env.*
+node_modules/
+.pulso-*/
+*.log
+
+# Projetos e exportações criados seguindo este guia
+/minha-cena/
+/prova-*/
+/filme-*/
+/carrossel-*/
+/post-*/
+/Pulso-Demos/
+*.zip
+*.mp4
+*.wav

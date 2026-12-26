@@ -1,0 +1,16 @@
+{
+  "id": "folhario",
+  "format": "post",
+  "width": 1080,
+  "height": 1350,
+  "title": "Feira de mudas",
+  "safe": [52, 58, 54, 58],
+  "brand": {"name": "Folhário", "colors": ["#f1efda", "#112c1d", "#468352", "#ee733c"], "title": "Georgia, serif", "body": "Arial, sans-serif"},
+  "content": {
+    "line1":"Feira de",
+    "line2":"mudas",
+    "when":"Sábado das 10h às 14h",
+    "alt":"Uma costela-de-adão com folhas recortadas cresce num vaso laranja que pisca para uma borboleta. Feira de mudas do Folhário, sábado das 10h às 14h."
+  },
+  "caption":"Tem um cantinho da casa pedindo uma planta? 🌱\n\nRepara se bate sol por lá e em que hora do dia. Vem contar pra gente na Feira de mudas do Folhário e escolher uma companhia pra esse cantinho.\n\nSábado, das 10h às 14h."
+}

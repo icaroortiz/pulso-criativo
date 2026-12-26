@@ -1,0 +1,85 @@
+{
+  "id": "coare",
+  "title": "O coado de casa",
+  "format": "carousel",
+  "width": 1080,
+  "height": 1350,
+  "safe": [54, 54, 54, 54],
+  "brand": {
+    "name": "Coarê",
+    "colors": [
+      "#361510",
+      "#ffedca",
+      "#fa9caa",
+      "#eb491c",
+      "#f8aa21",
+      "#93291b",
+      "#fff5e3"
+    ],
+    "category": "CAFÉS ESPECIAIS"
+  },
+  "caption": "O café de sábado ficou perfeito e no domingo tu já não lembra quantas colheres usou? Começa com 15 g de café e 250 g de água. Anota a moagem e o que sentiu na xícara. Na próxima, muda só uma coisa e compara.\n\nSalva a receita pra testar no próximo coado.",
+  "slides": [
+    {
+      "label": "O coado de casa",
+      "headline": [
+        "O coado",
+        "de casa."
+      ],
+      "body": "15 g de café  +  250 g de água"
+    },
+    {
+      "label": "Prepare o filtro",
+      "headline": [
+        "Comece",
+        "pelo filtro."
+      ],
+      "body": "Enxágue o filtro de papel com água quente. Descarte a água.",
+      "sub": "Coloque 15 g de café com moagem média. Nivele o pó e zere a balança."
+    },
+    {
+      "label": "Umedeça o café",
+      "headline": [
+        "Dê um respiro."
+      ],
+      "body": "Espalhe 40 g de água por todo o pó.",
+      "sub": "Espere 30 segundos."
+    },
+    {
+      "label": "Complete a água",
+      "headline": [
+        "Vá em",
+        "círculos."
+      ],
+      "body": "Despeje a água aos poucos até a balança marcar",
+      "amount": "250 g",
+      "sub": "Os 40 g iniciais já entram na conta. Deixe o café terminar de passar."
+    },
+    {
+      "label": "Acerte o sabor",
+      "headline": [
+        "E o sabor?"
+      ],
+      "body": "Mude só a moagem e compare.",
+      "tips": [
+        [
+          "Amargo demais?",
+          "Experimente uma moagem mais grossa."
+        ],
+        [
+          "Ácido demais?",
+          "Tente uma moagem mais fina."
+        ]
+      ],
+      "sub": "Salve a receita pro próximo coado."
+    }
+  ],
+  "post": {
+    "label": "Sem pressa, por favor",
+    "headline": [
+      "Sem pressa,",
+      "por favor."
+    ],
+    "caption": "O café já passou. O resto pode esperar um pouquinho.\n\nQuem tu chamaria pra dividir essa pausa?"
+  }
+}

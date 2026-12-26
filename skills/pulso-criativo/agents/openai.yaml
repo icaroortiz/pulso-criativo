@@ -1,0 +1,7 @@
+interface:
+  display_name: "Pulso Criativo"
+  short_description: "Crie motions, Reels, posts e carrosséis com a sua marca"
+  default_prompt: "Use $pulso-criativo para criar um Reel com a identidade deste projeto, prévia interativa e arquivos editáveis."
+  brand_color: "#F44A21"
+  icon_small: "./assets/icone.png"
+  icon_large: "./assets/marca.svg"
